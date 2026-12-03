@@ -26,7 +26,7 @@ class TestLoadModules(unittest.TestCase):
     def test_wires_defaults(self):
         # One default from each plugin SCF gets submodules from
         submods = [
-            ("SCF Driver", "Hamiltonian"),
+            ("Many-Body Driver", "Hamiltonian"),
             ("SCF integral driver", "Fundamental matrices"),
             ("SAD guess", "SAD Density"),
         ]
