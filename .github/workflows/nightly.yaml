@@ -22,7 +22,11 @@ name: Nightly Workflow
 
 on:
   schedule:
-    - cron: "0 6 * * *" # Every day at 06:00 UTC (00:00 CST)
+    # Off the hour, and staggered against the other NWChemEx nightlies so
+    # their macOS jobs don't all queue at once for the org's five
+    # concurrent macOS runners. Pick a new slot from the schedule in
+    # NWChemEx/.github's README rather than changing this on its own.
+    - cron: "17 6 * * *" # Every day at 06:17 UTC (00:17 CST)
 
 jobs:
   test_python_build:

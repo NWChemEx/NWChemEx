@@ -51,6 +51,12 @@ requires = [
     # build that fails outright on Linux. macOS has no such constraint.
     "numpy<2 ; sys_platform == 'linux'",
     "numpy ; sys_platform != 'linux'",
+    # ChemCache (fetched transitively here whenever it resolves via git
+    # master) runs pack_data.py at CMake configure time, which embeds basis
+    # sets from basis_set_exchange. Must match ChemCache's own pin (its
+    # pyproject.toml and BSE_VERSION in utils/data_management/pack_data.py):
+    # the script refuses any other version.
+    "basis_set_exchange==0.12",
     # Ecosystem packages this build resolves from installed wheels rather
     # than fetching from git master, so the wheel links against exactly the
     # binaries users get at runtime and ships only its own files. Mirror
